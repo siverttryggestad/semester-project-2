@@ -35,3 +35,58 @@ export async function getListingById(id) {
   const { data } = await response.json();
   return data;
 }
+
+export async function loginUser(email, password) {
+  const response = await fetch(`${API_BASE_URL}/auth/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password }),
+  });
+
+  const result = await response.json().catch(() => null);
+
+  if (!response.ok || !result?.data?.accessToken) {
+    throw new Error(result?.errors?.[0]?.message || "Could not log in.");
+  }
+
+  return result.data;
+}
+
+export async function createApiKey(token) {
+  const response = await fetch(`${API_BASE_URL}/auth/create-api-key`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ name: "Bidly" }),
+  });
+
+  const result = await response.json().catch(() => null);
+
+  if (!response.ok || !result?.data?.key) {
+    throw new Error(
+      result?.errors?.[0]?.message || "Could not create the API key."
+    );
+  }
+
+  return result.data.key;
+}
+
+export async function registerUser({ name, email, password }) {
+  const response = await fetch(`${API_BASE_URL}/auth/register`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ name, email, password }),
+  });
+
+  if (!response.ok) {
+    const result = await response.json().catch(() => null);
+
+    throw new Error(
+      result?.errors?.[0]?.message ?? "Could not create your account.",
+    );
+  }
+}

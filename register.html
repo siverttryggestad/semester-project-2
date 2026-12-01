@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in | Bidly</title>
+    <link rel="stylesheet" href="./css/style.css">
+  </head>
+  <body>
+    <header class="text-center pt-5">
+      <a
+        href="./index.html"
+        class="d-inline-flex align-items-center gap-1 text-black text-decoration-none"
+      >
+        <img src="./assets/bidly-icon.svg" alt="" width="28" height="28">
+        <span class="fs-4 fw-bold">Bidly</span>
+      </a>
+    </header>
+
+    <main class="container pt-4 pb-5">
+      <div class="row justify-content-center">
+        <div class="col-sm-9 col-md-7 col-lg-5">
+          <div class="card card-body p-4">
+            <h1 class="h2 mb-4">Create account</h1>
+            <h6 class="fw-normal">Join the marketplace</h6>
+
+            <form id="register-form" method="post">
+  <div class="mb-3">
+    <label for="register-name" class="form-label">Username</label>
+    <input
+      id="register-name"
+      name="name"
+      type="text"
+      class="form-control"
+      autocomplete="username"
+      pattern="[A-Za-z0-9_]+"
+      aria-describedby="register-name-help"
+      required
+    >
+    <div id="register-name-help" class="form-text">
+      Use letters, numbers or underscores.
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label for="register-email" class="form-label">Email</label>
+    <input
+      id="register-email"
+      name="email"
+      type="email"
+      class="form-control"
+      autocomplete="email"
+      pattern="[^@]+@stud\.noroff\.no"
+      aria-describedby="register-email-help"
+      required
+    >
+    <div id="register-email-help" class="form-text">
+      Use your @stud.noroff.no email address.
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label for="register-password" class="form-label">Password</label>
+    <input
+      id="register-password"
+      name="password"
+      type="password"
+      class="form-control"
+      autocomplete="new-password"
+      minlength="8"
+      aria-describedby="register-password-help"
+      required
+    >
+    <div id="register-password-help" class="form-text">
+      Use at least 8 characters.
+    </div>
+  </div>
+
+  <p id="register-error" class="text-danger mb-0" role="alert"></p>
+
+  <button type="submit" class="btn btn-primary w-100 mt-3">
+    Register
+  </button>
+</form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="./js/register.js"></script>
+  </body>
+</html>
