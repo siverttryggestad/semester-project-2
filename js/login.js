@@ -26,6 +26,7 @@ form.addEventListener("submit", async (event) => {
 
     localStorage.setItem("apiKey", apiKey);
     localStorage.setItem("token", user.accessToken);
+    localStorage.setItem("name", user.name);
     window.location.assign("./index.html");
   } catch (error) {
     status.textContent = error.message;

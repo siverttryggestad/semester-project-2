@@ -1,5 +1,10 @@
-export function renderNavbar({ isLoggedIn = false, credits } = {}) {
+export function renderNavbar({
+  isLoggedIn = Boolean(localStorage.getItem("token")),
+  credits,
+} = {}) {
   const header = document.querySelector("#site-header");
+  if (!header) return;
+
 
   const accountLinks = isLoggedIn
     ? `

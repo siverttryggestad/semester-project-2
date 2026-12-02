@@ -90,3 +90,32 @@ export async function registerUser({ name, email, password }) {
     );
   }
 }
+
+export async function getProfile(name, accessToken) {
+  const apiKey = localStorage.getItem("apiKey");
+
+  if (!apiKey) {
+    throw new Error("No API key found. Please log in again.");
+  }
+
+  const response = await fetch(
+    `${API_BASE_URL}/auction/profiles/${encodeURIComponent(name)}`,
+    {
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        "X-Noroff-API-Key": apiKey,
+      },
+    }
+  );
+
+  const result = await response.json().catch(() => null);
+
+  if (!response.ok) {
+    throw new Error(
+      result?.errors?.[0]?.message ||
+        `Could not load profile (${response.status}).`
+    );
+  }
+
+  return result.data;
+}
