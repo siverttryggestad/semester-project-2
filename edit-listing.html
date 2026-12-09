@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Listing | Bidly</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="bg-primary-subtle">
+  <header id="site-header"></header>
+
+  <main class="container py-4">
+    <h1 class="h3 fw-bold mb-2">Edit listing</h1>
+    <p class="text-body-secondary mb-4 mb-md-5">
+      Update the details and images for your auction.
+    </p>
+
+    <form id="edit-listing-form">
+      <fieldset id="edit-listing-fields" disabled>
+        <div class="row g-4">
+          <!-- Venstre kolonne med annonsedetaljene. -->
+          <div class="col-md-6">
+            <section class="card card-body h-100 rounded-3 border-secondary">
+              <h2 class="h5 fw-bold mb-3">Listing details</h2>
+
+              <div class="mb-3">
+                <label for="edit-title" class="form-label fw-semibold">
+                  Title
+                </label>
+                <input
+                  id="edit-title"
+                  name="title"
+                  class="form-control bg-body-tertiary"
+                  placeholder="Add a title…"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="edit-description" class="form-label fw-semibold">
+                  Description
+                </label>
+                <textarea
+                  id="edit-description"
+                  name="description"
+                  class="form-control bg-body-tertiary"
+                  rows="5"
+                  placeholder="Describe the item you are auctioning"
+                ></textarea>
+              </div>
+
+              <p
+                id="edit-listing-deadline"
+                class="form-control bg-body-tertiary mb-0"
+                hidden
+              ></p>
+            </section>
+          </div>
+
+          <!-- Høyre kolonne med bildegalleri og handlinger. -->
+          <div class="col-md-6 d-flex flex-column gap-3">
+            <section class="card card-body rounded-3 border-secondary">
+              <h2 class="h5 fw-bold mb-3">Media gallery</h2>
+
+              <div class="bg-primary-subtle rounded p-3 mb-2">
+                <label for="edit-media" class="form-label fw-semibold d-block text-center">
+                  Add images
+                </label>
+                <textarea
+                  id="edit-media"
+                  name="media"
+                  class="form-control"
+                  rows="3"
+                  placeholder="https://example.com/image.jpg"
+                  aria-describedby="edit-media-help"
+                ></textarea>
+                <p id="edit-media-help" class="form-text text-center mb-0">
+                  Enter one image URL per line.
+                </p>
+              </div>
+
+            </section>
+
+            <section class="card card-body rounded-3 border-secondary">
+              <h2 class="h5 fw-bold mb-3">Ready to save?</h2>
+
+              <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-primary">Save changes</button>
+                <a id="edit-listing-cancel" href="./index.html" class="btn btn-outline-primary">
+                  Cancel
+                </a>
+                <button id="delete-listing" type="button" class="btn btn-danger">
+                  Delete
+                </button>
+              </div>
+
+              <p id="edit-listing-status" class="small mt-2 mb-0" role="status">
+                Loading listing…
+              </p>
+            </section>
+          </div>
+        </div>
+      </fieldset>
+    </form>
+  </main>
+
+  <script type="module" src="./js/edit-listing.js"></script>
+</body>
+</html>

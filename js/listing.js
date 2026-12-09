@@ -1,4 +1,4 @@
-import { getListingById } from "./api.js";
+import { getListingById, getProfile } from "./api.js";
 import { renderNavbar } from "./components/navbar.js";
 import {
   formatCurrentBid,
@@ -6,6 +6,95 @@ import {
 } from "./components/listing-card.js";
 
 renderNavbar();
+
+const username = localStorage.getItem("name");
+const token = localStorage.getItem("token");
+
+if (username && token) {
+  getProfile(username, token)
+    .then(({ credits }) => {
+      const balance = document.querySelector("#nav-credits");
+
+      if (balance && Number.isFinite(credits)) {
+        balance.textContent = `${credits} credits`;
+      }
+    })
+    .catch((error) => console.error("Could not load credits:", error));}
+
+    function setupBidding(listing) {
+  const form = document.querySelector("#bid-form");
+  const loginLink = document.querySelector("#bid-login-link");
+  const endsAt = new Date(listing.endsAt).getTime();
+  const apiKey = localStorage.getItem("apiKey");
+
+  if (!form || !loginLink || !(endsAt > Date.now())) return;
+
+  if (!username || !token || !apiKey) {
+    loginLink.hidden = false;
+    return;
+  }
+
+  if (listing.seller?.name === username) return;
+
+  const amountInput = document.querySelector("#bid-amount");
+  const button = document.querySelector("#place-bid-button");
+  const status = document.querySelector("#bid-status");
+
+  const highestBid = (listing.bids ?? []).reduce(
+    (highest, bid) => Math.max(highest, bid.amount),
+    0
+  );
+
+  const minimumBid = highestBid + 1;
+  amountInput.min = String(minimumBid);
+  document.querySelector("#bid-minimum").textContent =
+    `Minimum bid: ${minimumBid} credits`;
+
+  form.hidden = false;
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (button.disabled) return;
+
+    if (endsAt <= Date.now()) {
+      status.textContent = "This auction has ended.";
+      button.disabled = true;
+      return;
+    }
+
+    button.disabled = true;
+    status.textContent = "Placing bid…";
+
+    try {
+      const response = await fetch(
+        `https://v2.api.noroff.dev/auction/listings/${encodeURIComponent(listing.id)}/bids`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "X-Noroff-API-Key": apiKey,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ amount: amountInput.valueAsNumber }),
+        }
+      );
+
+      if (!response.ok) {
+        const result = await response.json().catch(() => null);
+        throw new Error(
+          result?.errors?.[0]?.message ||
+            `Could not place bid (${response.status}).`
+        );
+      }
+
+      window.location.reload();
+    } catch (error) {
+      status.textContent = error.message;
+      button.disabled = false;
+    }
+  });
+}
+
 
 async function showListing() {
   const status = document.querySelector("#listing-status");
@@ -18,6 +107,13 @@ async function showListing() {
 
   try {
     const listing = await getListingById(id);
+    setupBidding(listing);
+    const editLink = document.querySelector("#edit-listing-link");
+
+if (editLink && token && username && listing.seller?.name === username) {
+  editLink.href = `./edit-listing.html?id=${encodeURIComponent(listing.id)}`;
+  editLink.hidden = false;
+}
 
     document.title = `${listing.title} | Bidly`;
     document.querySelector("#listing-title").textContent = listing.title;

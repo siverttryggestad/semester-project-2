@@ -30,26 +30,58 @@
           </div>
 
           <div class="col-md-6">
-            <div class="card h-100">
-              <div class="card-body d-flex flex-column justify-content-between gap-3">
-                <div>
-                  <h1 id="listing-title" class="h2 mb-2"></h1>
-                  <p id="listing-seller" class="text-body-secondary mb-0"></p>
-                </div>
+  <div class="d-flex flex-column gap-3">
+    <div>
+      <h1 id="listing-title" class="h2 mb-2"></h1>
+      <p id="listing-seller" class="text-body-secondary mb-0"></p>
+      <a id="edit-listing-link" class="btn btn-outline-primary btn-sm mt-3" hidden>
+         Edit listing
+      </a>
+    </div>
 
-                <dl class="d-flex text-center border rounded overflow-hidden mb-0">
-                  <div class="w-50 bg-primary-subtle p-3 border-end">
-                    <dt class="small text-body-secondary">Time remaining</dt>
-                    <dd id="listing-time" class="fw-bold mb-0"></dd>
-                  </div>
-                  <div class="w-50 bg-primary-subtle p-3">
-                    <dt class="small text-body-secondary">Current bid</dt>
-                    <dd id="listing-bid" class="fw-bold mb-0"></dd>
-                  </div>
-                </dl>
-              </div>
-            </div>
-          </div>
+    <a id="bid-login-link" href="./login.html" class="btn btn-primary" hidden>
+      Log in to bid
+    </a>
+
+    <!-- ↓ Egen boks for budskjemaet. -->
+    <form id="bid-form" hidden>
+      <div class="card card-body">
+        <label for="bid-amount" class="form-label fw-semibold">Your bid</label>
+
+        <div class="input-group">
+          <input
+            id="bid-amount"
+            name="amount"
+            type="number"
+            class="form-control"
+            min="1"
+            step="1"
+            required
+            aria-describedby="bid-minimum"
+          />
+          <button id="place-bid-button" type="submit" class="btn btn-primary">
+            Place bid
+          </button>
+        </div>
+
+        <p id="bid-minimum" class="form-text mb-0"></p>
+        <p id="bid-status" class="small mb-0" role="status"></p>
+      </div>
+    </form>
+
+    <!-- ↓ Separat boks for tid igjen og gjeldende bud. -->
+    <dl class="d-flex text-center border rounded overflow-hidden mb-0">
+      <div class="w-50 bg-primary-subtle p-3 border-end">
+        <dt class="small text-body-secondary">Time remaining</dt>
+        <dd id="listing-time" class="fw-bold mb-0"></dd>
+      </div>
+      <div class="w-50 bg-primary-subtle p-3">
+        <dt class="small text-body-secondary">Current bid</dt>
+        <dd id="listing-bid" class="fw-bold mb-0"></dd>
+      </div>
+    </dl>
+  </div>
+</div>
 
           <section class="col-md-6" aria-labelledby="description-heading">
             <div class="card card-body">
